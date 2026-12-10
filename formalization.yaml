@@ -1,0 +1,313 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: "Moser's Worm Problem: Mirror-Symmetric Kite SE(2) Universal Cover (Area <= 0.25780534352) and Chirality Obstruction"
+  description: >-
+    Standalone Lean 4.35.0 formalization over Mathlib establishing two unconditional results on
+    Moser's worm problem (1966) for universal planar covers of unit-length curves (1-Lipschitz maps
+    [0, 1] -> R^2), carefully distinguishing orientation-preserving direct rigid motions SE(2)
+    (DirectCovers, det = 1, matching FormalConjectures/Wikipedia/MoserWorm.lean and Terence Tao's
+    constant C13a) from full Euclidean isometries E(2) (CongruentCovers, allowing reflections).
+    First, we construct an explicit mirror-symmetric 4-sided convex kite symKite with rational
+    stereographic outward normal slopes sigma in {-46/17, 46/17, -11/190, 11/190} and support
+    offsets (0, 0, 4973/10000, 4973/10000), prove that symKite is convex and belongs to DirectCovers
+    (SE(2)), and compute its exact planar Lebesgue area
+    6586486847528767067 / 25548294529600000000 (~0.257805343519). This yields a new machine-checked
+    record upper bound on both the convex SE(2) worm cover constant (convexDirectCoverConstant,
+    C13a) and the unrestricted SE(2) cover constant (directCoverConstant), strictly improving
+    Deng's 2026 triangular SE(2) convex cover (arXiv:2609.04591, 11511821678274125 /
+    44639604443512928 ~0.257883595112), Panraksa and Wichiramala's 2021 convex sector (pi/12
+    ~0.2617993878), Ploymaklam and Wichiramala's 2018 nonconvex cover (0.26007), Norwood and
+    Poole's 2003 nonconvex cover (0.260437), and Wang's 2006 convex cover (0.270911861).
+    The coverage proof combines a compactness/Arzela-Ascoli discretization and rotating-calipers
+    normal-form reduction onto a 123-direction contact lattice (86 orientations, 421 primitive
+    integer Farkas rows) with 3,367 sparse Farkas branch-and-partition certificate leaves across
+    seven zero-Mathlib modules replayed purely inside Lean's kernel via rfl (zero native_decide),
+    lifted from E(2) to SE(2) via horizontal mirror symmetry reflectX.
+    Second, we prove a chirality obstruction showing that E(2) covers do not transfer to SE(2) in
+    general: Ethan Keller's asymmetric 4-sided convex E(2) cover kellerQuad (arXiv:2609.21968,
+    area ~0.24633224) does NOT belong to DirectCovers (kellerQuad_not_mem_directCovers). We exhibit
+    an explicit rational 3-segment chiral unit curve chiralWorm (length 993/1000 < 1) that is
+    covered by kellerQuad under E(2) (via reflectX) yet admits no orientation-preserving SE(2)
+    placement into kellerQuad (reflection_transfer_fails_for_kellerQuad).
+    All 12 theorems in Solution.lean are completely unconditional, verified in Lean 4.35.0 with
+    zero sorry outside Challenge.lean, zero native_decide, and only the three standard Lean axioms
+    (propext, Classical.choice, Quot.sound).
+  authors:
+    - Toru Tanaka
+  responsible_maintainers:
+    - Toru Tanaka
+  license: MIT
+classification:
+  arxiv:
+    - math.MG
+    - math.CO
+  msc2020:
+    - "52A38"
+    - "52A10"
+    - "52A40"
+    - "52C15"
+sources:
+  - title: >-
+      Mirror-Symmetric Kite SE(2) Universal Worm Cover (Area 6586486847528767067 /
+      25548294529600000000) and Chirality Obstruction for Moser's Worm Problem
+    type: original-proof
+    relationship: other
+    note: >-
+      Self-contained Lean 4.35.0 formalization constructing the mirror-symmetric convex kite
+      symKite, proving symKite in DirectCovers (SE(2)) via compactness/rotating-calipers normal
+      form reduction and 3,367 pure-kernel rfl-checked sparse Farkas certificate leaves across 7
+      modules, computing its exact Lebesgue area 6586486847528767067 / 25548294529600000000
+      (~0.257805343519), and proving the chirality obstruction kellerQuad notin DirectCovers via
+      an explicit 3-segment chiral unit curve covered under E(2) but not under SE(2).
+  - title: "Balanced Support Calibrations for Moser's Worm Problem: Exact Certificate and Bound of Triangular Cover"
+    type: preprint
+    id: "arxiv:2609.04591"
+    location: "arXiv:2609.04591 (2026)"
+    authors:
+      - Zhipeng Deng
+    relationship: background
+    note: >-
+      Previous best SE(2) convex universal worm cover: a triangular cover of exact area
+      11511821678274125 / 44639604443512928 (~0.257883595112). Strictly improved here by
+      convexDirectCoverConstant_lt_deng_bound (~7.825e-5 reduction in area).
+  - title: "Improved bounds for universal convex covers of unit arcs"
+    type: preprint
+    id: "arxiv:2609.21968"
+    location: "arXiv:2609.21968 (2026)"
+    authors:
+      - Ethan Keller
+    relationship: background
+    note: >-
+      Constructed an asymmetric (chiral) 4-sided convex universal worm cover of area ~0.24633224
+      under full Euclidean isometries E(2) (allowing reflections). Formalized here as kellerQuad,
+      for which kellerQuad_not_mem_directCovers and reflection_transfer_fails_for_kellerQuad prove
+      that kellerQuad fails under orientation-preserving direct rigid motions SE(2).
+  - title: "Wetzel's sector covers unit arcs"
+    type: paper
+    id: "doi:10.1007/s10998-020-00354-x"
+    location: "Periodica Mathematica Hungarica 82(2) (2021), 213-222"
+    authors:
+      - Chatchawan Panraksa
+      - Wacharin Wichiramala
+    relationship: background
+    note: >-
+      Proved that Wetzel's circular sector of area pi/12 (~0.2617993878) is a convex universal worm
+      cover. Strictly improved here by convexDirectCoverConstant_lt_pi_div_twelve.
+  - title: "A smaller cover of the moser's worm problem"
+    type: paper
+    location: "Chiang Mai Journal of Science 45(6) (2018), 2528-2533"
+    authors:
+      - Nattapol Ploymaklam
+      - Wacharin Wichiramala
+    relationship: background
+    note: >-
+      Constructed a nonconvex universal worm cover of area 0.26007. Strictly improved in the SE(2)
+      class by our convex cover symKite (directCoverConstant_lt_general_record).
+  - title: "Lower Bound for Convex Hull Area and Universal Cover Problems"
+    type: paper
+    id: "doi:10.1142/S0218195913500076"
+    location: "International Journal of Computational Geometry & Applications 23(3) (2013), 197-212 (arXiv:1101.5638)"
+    authors:
+      - Tirasan Khandhawit
+      - Dimitrios Pagonakis
+      - Sira Sriswasdi
+    relationship: background
+    note: >-
+      Established the classical lower bound 0.232239 for convex universal worm covers.
+  - title: "An improved upper bound for the worm problem"
+    type: paper
+    location: "Acta Mathematica Sinica (Chinese Series) 49(4) (2006), 835-846 (MR2264090)"
+    authors:
+      - Wei Wang
+    relationship: background
+    note: >-
+      Earlier convex universal worm cover upper bound of area 0.270911861.
+  - title: "An Improved Upper Bound for Leo Moser's Worm Problem"
+    type: paper
+    id: "doi:10.1007/s00454-002-0774-3"
+    location: "Discrete & Computational Geometry 29(3) (2003), 409-417"
+    authors:
+      - Rick Norwood
+      - George Poole
+    relationship: background
+    note: >-
+      Constructed a nonconvex universal worm cover of area 0.260437.
+  - title: "The Worm Problem of Leo Moser"
+    type: paper
+    id: "doi:10.1007/BF02187832"
+    location: "Discrete & Computational Geometry 7(2) (1992), 153-162"
+    authors:
+      - Rick Norwood
+      - George Poole
+      - Michael Laidacker
+    relationship: background
+    note: >-
+      Early nonconvex universal cover construction and survey of Moser's worm problem.
+  - title: "Convex Regions which Cover Arcs of Constant Length"
+    type: paper
+    id: "doi:10.1080/00029890.1974.11993494"
+    location: "The American Mathematical Monthly 81(1) (1974), 36-41"
+    authors:
+      - John Gerriets
+      - George Poole
+    relationship: background
+    note: >-
+      Early convex cover upper bound of area 0.2887 for unit-length planar arcs.
+  - title: "Minimum covers for arcs of constant length"
+    type: paper
+    id: "doi:10.1090/s0002-9904-1973-13215-x"
+    location: "Bulletin of the American Mathematical Society 79(2) (1973), 462-463"
+    authors:
+      - George Poole
+      - John Gerriets
+    relationship: background
+    note: >-
+      Announcement of early minimum convex cover bounds for unit-length curves.
+  - title: "Poorly formulated unsolved problems of combinatorial geometry"
+    type: other
+    location: "Mimeographed problem list (1966)"
+    authors:
+      - Leo Moser
+    relationship: background
+    note: >-
+      Original formulation of Moser's worm problem asking for the region of smallest area that can
+      cover every planar curve of length 1.
+  - title: "FormalConjectures/Wikipedia/MoserWorm.lean"
+    type: other
+    location: "google-deepmind/formal-conjectures (main)"
+    relationship: background
+    note: >-
+      Benchmark formalization defining WormCovers (det = 1, SE(2)) and convexWormCoverConstant
+      (Tao's constant C13a). Our definitions Worms, DirectCovers, and convexDirectCoverConstant
+      match FormalConjectures/Wikipedia/MoserWorm.lean verbatim.
+status:
+  scope: >-
+    Complete sorry-free, unconditional Lean 4.35.0 formalization of all 12 headline theorems in
+    Challenge.lean using only the three standard Lean axioms (propext, Classical.choice,
+    Quot.sound), zero native_decide, zero external unproved hypotheses, and zero sorries outside
+    Challenge.lean. All 3,367 sparse Farkas branch-and-partition certificate leaves across the
+    seven certificate modules and the exhaustive orientation-exclusion certificate for kellerQuad
+    are verified purely inside Lean's kernel via rfl / decide. Formalizing Keller's E(2) universal
+    coverage proof (arXiv:2609.21968, area ~0.24633224) or lower bounds on convexDirectCoverConstant
+    is outside the scope of this repository.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+automation:
+  methods:
+    - method: agent
+      tool_setup: >-
+        Agentic LLM workflows under human supervision by Toru Tanaka materially contributed to all
+        stages: (1) geometric optimization and rational stereographic construction of symKite,
+        external generation and pruning of the 3,367-leaf sparse Farkas branch-and-partition
+        certificate and the rational 3-segment chiral worm witness chiralWorm, and Lean 4.35.0
+        formalization of all proof and certificate modules; (2) independent audit of mathematical
+        definitions, SE(2) vs E(2) conventions, citations, and trust boundary; and (3) an
+        Antigravity agent session packaging the standalone Palomar Comparator repository, verifying
+        live Crossref/arXiv bibliography metadata, and running the deterministic hygiene audit,
+        remote Lean 4.35.0 build, axiom check, zero-_private Challenge check, direct and
+        renamed-module Palomar Comparator checks, and GitHub Actions preflight.
+  notes: >-
+    Lean's kernel (Lean 4.35.0) and Palomar Comparator mechanically verify every formal Lean proof
+    and check that all 12 theorem declarations in Solution.lean match Challenge.lean using only the
+    permitted standard axioms (propext, Classical.choice, Quot.sound). Literature comparisons
+    (Deng 2026, Keller 2026, Panraksa-Wichiramala 2021, Ploymaklam-Wichiramala 2018, Wang 2006,
+    Norwood-Poole 2003) are bibliographic context; the numerical comparisons with Deng's rational
+    area, pi/12, and 0.26007 are proved inside Lean.
+fidelity:
+  divergences: >-
+    All 12 theorems are completely unconditional with zero external assumptions, and three
+    modeling choices are disclosed explicitly for reviewers:
+    (1) SE(2) vs E(2) symmetry group distinction: DirectCovers requires det = 1 (rotations and
+    translations only, SE(2)), matching FormalConjectures/Wikipedia/MoserWorm.lean verbatim,
+    whereas CongruentCovers permits all linear isometries including reflections (E(2)). Our
+    chirality obstruction theorems (kellerQuad_not_mem_directCovers and
+    reflection_transfer_fails_for_kellerQuad) explicitly demonstrate that these two notions differ
+    on asymmetric convex covers such as Keller's quadrilateral (arXiv:2609.21968, area ~0.24633224).
+    Our kite symKite is invariant under reflection across the x-axis (reflectX), so E(2) coverage
+    lifts rigorously to SE(2) coverage.
+    (2) Definition of unit-length curves: Worms is formalized as ranges of 1-Lipschitz maps
+    f : Set.Icc (0 : R) 1 -> EuclideanSpace R (Fin 2), matching FormalConjectures verbatim; every
+    rectifiable curve of total arc length <= 1 admits a 1-Lipschitz arc-length parametrization on
+    [0, 1].
+    (3) Pure-kernel finite computation: the 123-direction contact trie, 86-orientation orthogonal
+    matrix trie, 421 primitive integer Farkas rows, 3,367 sparse Farkas certificate leaves across
+    seven zero-Mathlib modules, and the 15-arc orientation exclusion list for chiralWorm in
+    kellerQuad are all checked strictly inside Lean's kernel via rfl / decide (zero native_decide).
+review:
+  status: agent-reviewed
+  reviewers:
+    - "Live Crossref/arXiv bibliographic verification and deterministic repository hygiene audit (not kernel-verified)"
+    - "Mechanical Lean 4.35.0 kernel build, #print axioms check, zero-_private Challenge check, and direct + renamed-module Palomar Comparator verification on all 12 theorems"
+  notes: >-
+    No independent human mathematical peer review has been performed yet; Toru Tanaka supervised
+    the workflow as responsible author and maintainer. A live Palomar Registry check on
+    2026-12-10 found no prior formalization of Moser's worm problem, DirectCovers, or SE(2)/E(2)
+    universal worm cover bounds in the registry.
+alignment:
+  namespace: MoserWormProblem
+  statements:
+    - source: "Convexity of the explicit mirror-symmetric 4-sided kite symKite"
+      lean: "MoserWormProblem.symKite_convex"
+      module: Challenge
+      status: proved
+      note: "Proved directly from halfplanePolygon_convex on the four rational half-planes of symKite."
+    - source: "Universal SE(2) worm coverage of symKite"
+      lean: "MoserWormProblem.symKite_mem_directCovers"
+      module: Challenge
+      status: proved
+      note: "Proved via compactness/rotating-calipers normal-form reduction, 3,367 pure-kernel rfl-checked sparse Farkas leaves, and reflectX mirror symmetry."
+    - source: "Exact planar Lebesgue area of symKite: 6586486847528767067 / 25548294529600000000"
+      lean: "MoserWormProblem.volume_symKite"
+      module: Challenge
+      status: proved
+      note: "Evaluated via Tonelli/Fubini slicing and Fundamental Theorem of Calculus (~0.257805343519)."
+    - source: "Record upper bound on the convex SE(2) worm cover constant (Tao's C13a)"
+      lean: "MoserWormProblem.convexDirectCoverConstant_le_symKite"
+      module: Challenge
+      status: proved
+      note: "Unconditional upper bound convexDirectCoverConstant <= ENNReal.ofReal (6586486847528767067 / 25548294529600000000)."
+    - source: "Monotonicity between unrestricted and convex SE(2) cover constants"
+      lean: "MoserWormProblem.directCoverConstant_le_convexDirectCoverConstant"
+      module: Challenge
+      status: proved
+      note: "Shows directCoverConstant <= convexDirectCoverConstant."
+    - source: "Monotonicity between convex E(2) and convex SE(2) cover constants"
+      lean: "MoserWormProblem.convexCongruentCoverConstant_le_convexDirectCoverConstant"
+      module: Challenge
+      status: proved
+      note: "Shows convexCongruentCoverConstant <= convexDirectCoverConstant."
+    - source: "Upper bound on the unrestricted SE(2) universal worm cover constant"
+      lean: "MoserWormProblem.directCoverConstant_le_symKite"
+      module: Challenge
+      status: proved
+      note: "Shows directCoverConstant <= ENNReal.ofReal (6586486847528767067 / 25548294529600000000)."
+    - source: "Strict improvement over Deng (2026, arXiv:2609.04591) triangular SE(2) convex cover"
+      lean: "MoserWormProblem.convexDirectCoverConstant_lt_deng_bound"
+      module: Challenge
+      status: proved
+      note: "Proves convexDirectCoverConstant < ENNReal.ofReal (11511821678274125 / 44639604443512928) (~0.257883595112)."
+    - source: "Strict improvement over Panraksa-Wichiramala (2021) Wetzel sector bound pi / 12"
+      lean: "MoserWormProblem.convexDirectCoverConstant_lt_pi_div_twelve"
+      module: Challenge
+      status: proved
+      note: "Proves convexDirectCoverConstant < ENNReal.ofReal (Real.pi / 12) (~0.2617993878)."
+    - source: "Strict improvement over Ploymaklam-Wichiramala (2018) nonconvex cover 0.26007 in SE(2)"
+      lean: "MoserWormProblem.directCoverConstant_lt_general_record"
+      module: Challenge
+      status: proved
+      note: "Proves directCoverConstant < ENNReal.ofReal (26007 / 100000)."
+    - source: "Chirality obstruction: Keller's E(2) quadrilateral fails under SE(2)"
+      lean: "MoserWormProblem.kellerQuad_not_mem_directCovers"
+      module: Challenge
+      status: proved
+      note: "Proves kellerQuad notin DirectCovers via an explicit 3-segment rational chiral worm and exhaustive Weierstrass arc exclusion."
+    - source: "Failure of reflection transfer from E(2) to SE(2) for convex covers"
+      lean: "MoserWormProblem.reflection_transfer_fails_for_kellerQuad"
+      module: Challenge
+      status: proved
+      note: "Witnesses a unit curve w in Worms covered by convex measurable kellerQuad under E(2) (det = -1) with no SE(2) (det = 1) covering placement."

@@ -1,0 +1,66 @@
+{
+  "title": "Moser's Worm Problem: Mirror-Symmetric Kite SE(2) Universal Cover and Chirality Obstruction (Lean 4)",
+  "description": "Standalone Lean 4.35.0 formalization over Mathlib proving two unconditional results on Moser's worm problem (1966) under orientation-preserving direct rigid motions SE(2) (DirectCovers, det = 1, matching FormalConjectures/Wikipedia/MoserWorm.lean) versus full Euclidean isometries E(2) (CongruentCovers). First, an explicit mirror-symmetric 4-sided convex kite symKite covers every unit-length planar curve under SE(2) and has exact planar Lebesgue area 6586486847528767067 / 25548294529600000000 (~0.257805343519), strictly improving Deng's 2026 triangular SE(2) convex cover (arXiv:2609.04591, ~0.257883595112), Panraksa-Wichiramala's 2021 Wetzel sector (pi/12 ~0.2617993878), Ploymaklam-Wichiramala's 2018 nonconvex cover (0.26007), Norwood-Poole's 2003 nonconvex cover (0.260437), and Wang's 2006 convex cover (0.270911861). Second, a chirality obstruction proves that Ethan Keller's asymmetric convex E(2) quadrilateral kellerQuad (arXiv:2609.21968, area ~0.24633224) does not belong to DirectCovers (SE(2)), witnessed by an explicit rational 3-segment chiral unit curve covered under E(2) but not under SE(2). Verified in Lean 4.35.0 with zero sorry outside Challenge.lean, zero native_decide, zero external hypotheses, and only the three standard axioms (propext, Classical.choice, Quot.sound).",
+  "upload_type": "software",
+  "license": "MIT",
+  "creators": [
+    {
+      "name": "Tanaka, Toru",
+      "orcid": "0009-0000-1892-9641"
+    }
+  ],
+  "keywords": [
+    "Lean 4",
+    "formal verification",
+    "Moser's worm problem",
+    "universal cover",
+    "convex geometry",
+    "discrete geometry",
+    "direct rigid motions",
+    "SE(2)",
+    "chirality obstruction",
+    "Farkas certificate"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.48550/arXiv.2609.04591",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.48550/arXiv.2609.21968",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1007/s10998-020-00354-x",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1142/S0218195913500076",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1007/s00454-002-0774-3",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1007/BF02187832",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1080/00029890.1974.11993494",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1090/s0002-9904-1973-13215-x",
+      "relation": "cites",
+      "scheme": "doi"
+    }
+  ]
+}
