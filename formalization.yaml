@@ -12,24 +12,30 @@ project:
     stereographic outward normal slopes sigma in {-46/17, 46/17, -11/190, 11/190} and support
     offsets (0, 0, 4973/10000, 4973/10000), prove that symKite is convex and belongs to DirectCovers
     (SE(2)), and compute its exact planar Lebesgue area
-    6586486847528767067 / 25548294529600000000 (~0.257805343519). This yields a new machine-checked
-    record upper bound on both the convex SE(2) worm cover constant (convexDirectCoverConstant,
-    C13a) and the unrestricted SE(2) cover constant (directCoverConstant), strictly improving
-    Deng's 2026 triangular SE(2) convex cover (arXiv:2609.04591, 11511821678274125 /
-    44639604443512928 ~0.257883595112), Panraksa and Wichiramala's 2021 convex sector (pi/12
-    ~0.2617993878), Ploymaklam and Wichiramala's 2018 nonconvex cover (0.26007), Norwood and
-    Poole's 2003 nonconvex cover (0.260437), and Wang's 2006 convex cover (0.270911861).
-    The coverage proof combines a compactness/Arzela-Ascoli discretization and rotating-calipers
-    normal-form reduction onto a 123-direction contact lattice (86 orientations, 421 primitive
-    integer Farkas rows) with 3,367 sparse Farkas branch-and-partition certificate leaves across
-    seven zero-Mathlib modules replayed purely inside Lean's kernel via rfl (zero native_decide),
-    lifted from E(2) to SE(2) via horizontal mirror symmetry reflectX.
-    Second, we prove a chirality obstruction showing that E(2) covers do not transfer to SE(2) in
-    general: Ethan Keller's asymmetric 4-sided convex E(2) cover kellerQuad (arXiv:2609.21968,
-    area ~0.24633224) does NOT belong to DirectCovers (kellerQuad_not_mem_directCovers). We exhibit
-    an explicit rational 3-segment chiral unit curve chiralWorm (length 993/1000 < 1) that is
-    covered by kellerQuad under E(2) (via reflectX) yet admits no orientation-preserving SE(2)
-    placement into kellerQuad (reflection_transfer_fails_for_kellerQuad).
+    6586486847528767067 / 25548294529600000000 (~0.257805343519). This yields a machine-checked
+    upper bound on both the convex SE(2) worm cover constant (convexDirectCoverConstant, C13a) and
+    the unrestricted SE(2) cover constant (directCoverConstant) strictly below the cited numerical
+    benchmarks: Deng's 2026 triangular SE(2) convex cover (arXiv:2609.04591, 11511821678274125 /
+    44639604443512928 ~0.257883595112), Panraksa and Wichiramala's 2021 convex SE(2) sector
+    (pi/12 ~0.2617993878), Ploymaklam and Wichiramala's 2018 nonconvex SE(2) cover (0.26007),
+    Norwood and Poole's 2003 nonconvex SE(2) cover (0.260437), and Wang's 2006 convex SE(2) cover
+    (0.270911861); priority relative to the full literature beyond these cited benchmarks is not
+    claimed.
+    The coverage proof combines finite polygonal sampling and sequential compactness of the
+    rigid-motion parameters (using the 1-Lipschitz bound on the fixed worm and closedness of
+    symKite) with rotating-calipers normal-form reduction onto a 123-direction contact lattice (86
+    orientations, 421 primitive integer Farkas rows) and 3,367 sparse Farkas branch-and-partition
+    certificate leaves across seven zero-Mathlib modules replayed purely inside Lean's kernel via
+    rfl (zero native_decide), lifted from E(2) to SE(2) via horizontal mirror symmetry reflectX.
+    Second, we prove a single-worm chirality obstruction for Ethan Keller's asymmetric 4-sided
+    convex quadrilateral kellerQuad (arXiv:2609.21968, area ~0.24633224): we exhibit an explicit
+    rational 3-segment chiral unit curve chiralWorm (length 993/1000 < 1) that is covered by
+    kellerQuad under E(2) (via reflectX) yet admits no orientation-preserving SE(2) placement into
+    kellerQuad (reflection_transfer_fails_for_kellerQuad), and hence kellerQuad does NOT belong to
+    DirectCovers (kellerQuad_not_mem_directCovers). Separating the universal cover classes
+    (CongruentCovers vs DirectCovers) combines Keller's external E(2) universal-coverage result
+    (whose proof kellerQuad in CongruentCovers lies outside this Lean formalization) with the
+    machine-checked single-worm SE(2) obstruction proved here.
     All 12 theorems in Solution.lean are completely unconditional, verified in Lean 4.35.0 with
     zero sorry outside Challenge.lean, zero native_decide, and only the three standard Lean axioms
     (propext, Classical.choice, Quot.sound).
@@ -61,18 +67,18 @@ sources:
       (~0.257805343519), and proving the chirality obstruction kellerQuad notin DirectCovers via
       an explicit 3-segment chiral unit curve covered under E(2) but not under SE(2).
   - title: "Balanced Support Calibrations for Moser's Worm Problem: Exact Certificate and Bound of Triangular Cover"
-    type: preprint
+    type: paper
     id: "arxiv:2609.04591"
     location: "arXiv:2609.04591 (2026)"
     authors:
       - Zhipeng Deng
     relationship: background
     note: >-
-      Previous best SE(2) convex universal worm cover: a triangular cover of exact area
-      11511821678274125 / 44639604443512928 (~0.257883595112). Strictly improved here by
-      convexDirectCoverConstant_lt_deng_bound (~7.825e-5 reduction in area).
+      Cited SE(2) convex universal worm cover benchmark: a triangular cover of exact area
+      11511821678274125 / 44639604443512928 (~0.257883595112). Our bound lies strictly below this
+      benchmark in convexDirectCoverConstant_lt_deng_bound (~7.825e-5 reduction in area).
   - title: "Improved bounds for universal convex covers of unit arcs"
-    type: preprint
+    type: paper
     id: "arxiv:2609.21968"
     location: "arXiv:2609.21968 (2026)"
     authors:
@@ -80,9 +86,10 @@ sources:
     relationship: background
     note: >-
       Constructed an asymmetric (chiral) 4-sided convex universal worm cover of area ~0.24633224
-      under full Euclidean isometries E(2) (allowing reflections). Formalized here as kellerQuad,
-      for which kellerQuad_not_mem_directCovers and reflection_transfer_fails_for_kellerQuad prove
-      that kellerQuad fails under orientation-preserving direct rigid motions SE(2).
+      under full Euclidean isometries E(2) (allowing reflections). Formalized here as kellerQuad;
+      kellerQuad_not_mem_directCovers and reflection_transfer_fails_for_kellerQuad prove a
+      single-worm SE(2) obstruction showing kellerQuad fails DirectCovers, while Keller's E(2)
+      universality proof (kellerQuad in CongruentCovers) lies outside this Lean formalization.
   - title: "Wetzel's sector covers unit arcs"
     type: paper
     id: "doi:10.1007/s10998-020-00354-x"
@@ -173,14 +180,16 @@ sources:
     note: >-
       Original formulation of Moser's worm problem asking for the region of smallest area that can
       cover every planar curve of length 1.
-  - title: "FormalConjectures/Wikipedia/MoserWorm.lean"
-    type: other
-    location: "google-deepmind/formal-conjectures (main)"
-    relationship: background
+related_formalizations:
+  - id: https://github.com/google-deepmind/formal-conjectures/blob/197f7f8dcc457f556754f826389d2ec7a0d85b92/FormalConjectures/Wikipedia/MoserWorm.lean
+    relationship: adapts
     note: >-
-      Benchmark formalization defining WormCovers (det = 1, SE(2)) and convexWormCoverConstant
-      (Tao's constant C13a). Our definitions Worms, DirectCovers, and convexDirectCoverConstant
-      match FormalConjectures/Wikipedia/MoserWorm.lean verbatim.
+      Prior FormalConjectures benchmark definition file (pinned commit
+      197f7f8dcc457f556754f826389d2ec7a0d85b92) defining Worms, WormCovers (det = 1, SE(2)), and
+      convexWormCoverConstant (Tao's constant C13a). Our core Lean definitions Worms, DirectCovers,
+      and convexDirectCoverConstant in Challenge.lean match these three benchmark definitions
+      verbatim and serve as the target predicates and constant for all SE(2) upper-bound theorems
+      and the single-worm chirality obstruction theorems on kellerQuad.
 status:
   scope: >-
     Complete sorry-free, unconditional Lean 4.35.0 formalization of all 12 headline theorems in
@@ -201,16 +210,16 @@ automation:
   methods:
     - method: agent
       tool_setup: >-
-        Agentic LLM workflows under human supervision by Toru Tanaka materially contributed to all
-        stages: (1) geometric optimization and rational stereographic construction of symKite,
-        external generation and pruning of the 3,367-leaf sparse Farkas branch-and-partition
-        certificate and the rational 3-segment chiral worm witness chiralWorm, and Lean 4.35.0
-        formalization of all proof and certificate modules; (2) independent audit of mathematical
-        definitions, SE(2) vs E(2) conventions, citations, and trust boundary; and (3) an
-        Antigravity agent session packaging the standalone Palomar Comparator repository, verifying
-        live Crossref/arXiv bibliography metadata, and running the deterministic hygiene audit,
-        remote Lean 4.35.0 build, axiom check, zero-_private Challenge check, direct and
-        renamed-module Palomar Comparator checks, and GitHub Actions preflight.
+        Agentic LLM workflows (OpenAI Codex, Google Gemini, and Anthropic Claude) under human
+        supervision by Toru Tanaka materially contributed to all stages: (1) geometric optimization
+        and rational stereographic construction of symKite, external generation and pruning of the
+        3,367-leaf sparse Farkas branch-and-partition certificate and the rational 3-segment chiral
+        worm witness chiralWorm, and Lean 4.35.0 formalization of all proof and certificate modules;
+        (2) independent audit of mathematical definitions, SE(2) vs E(2) conventions, citations, and
+        trust boundary; and (3) Antigravity agent sessions packaging the standalone Palomar
+        Comparator repository, verifying live Crossref/arXiv bibliography metadata, and running the
+        deterministic hygiene audit, remote Lean 4.35.0 build, axiom check, zero-_private Challenge
+        check, direct and renamed-module Palomar Comparator checks, and GitHub Actions preflight.
   notes: >-
     Lean's kernel (Lean 4.35.0) and Palomar Comparator mechanically verify every formal Lean proof
     and check that all 12 theorem declarations in Solution.lean match Challenge.lean using only the
@@ -222,14 +231,18 @@ fidelity:
   divergences: >-
     All 12 theorems are completely unconditional with zero external assumptions, and three
     modeling choices are disclosed explicitly for reviewers:
-    (1) SE(2) vs E(2) symmetry group distinction: DirectCovers requires det = 1 (rotations and
-    translations only, SE(2)), matching FormalConjectures/Wikipedia/MoserWorm.lean verbatim,
-    whereas CongruentCovers permits all linear isometries including reflections (E(2)). Our
-    chirality obstruction theorems (kellerQuad_not_mem_directCovers and
-    reflection_transfer_fails_for_kellerQuad) explicitly demonstrate that these two notions differ
-    on asymmetric convex covers such as Keller's quadrilateral (arXiv:2609.21968, area ~0.24633224).
-    Our kite symKite is invariant under reflection across the x-axis (reflectX), so E(2) coverage
-    lifts rigorously to SE(2) coverage.
+    (1) SE(2) vs E(2) symmetry group distinction and scope of chirality obstruction: DirectCovers
+    requires det = 1 (rotations and translations only, SE(2)), matching
+    FormalConjectures/Wikipedia/MoserWorm.lean verbatim, whereas CongruentCovers permits all linear
+    isometries including reflections (E(2)). Our chirality obstruction theorems
+    (kellerQuad_not_mem_directCovers and reflection_transfer_fails_for_kellerQuad) prove
+    unconditionally for a single explicit unit curve chiralWorm that kellerQuad covers chiralWorm
+    under E(2) (via reflectX) but admits no SE(2) placement, and hence kellerQuad notin
+    DirectCovers. Separating the universal cover classes (CongruentCovers vs DirectCovers) requires
+    combining this machine-checked single-worm obstruction with Keller's external E(2) universality
+    result (arXiv:2609.21968, area ~0.24633224), whose proof kellerQuad in CongruentCovers is
+    outside this Lean formalization. Our kite symKite is invariant under reflection across the
+    x-axis (reflectX), so E(2) coverage lifts rigorously to SE(2) coverage.
     (2) Definition of unit-length curves: Worms is formalized as ranges of 1-Lipschitz maps
     f : Set.Icc (0 : R) 1 -> EuclideanSpace R (Fin 2), matching FormalConjectures verbatim; every
     rectifiable curve of total arc length <= 1 admits a 1-Lipschitz arc-length parametrization on
@@ -239,15 +252,16 @@ fidelity:
     seven zero-Mathlib modules, and the 15-arc orientation exclusion list for chiralWorm in
     kellerQuad are all checked strictly inside Lean's kernel via rfl / decide (zero native_decide).
 review:
-  status: agent-reviewed
-  reviewers:
-    - "Live Crossref/arXiv bibliographic verification and deterministic repository hygiene audit (not kernel-verified)"
-    - "Mechanical Lean 4.35.0 kernel build, #print axioms check, zero-_private Challenge check, and direct + renamed-module Palomar Comparator verification on all 12 theorems"
+  status: unreviewed
   notes: >-
-    No independent human mathematical peer review has been performed yet; Toru Tanaka supervised
-    the workflow as responsible author and maintainer. A live Palomar Registry check on
-    2026-12-10 found no prior formalization of Moser's worm problem, DirectCovers, or SE(2)/E(2)
-    universal worm cover bounds in the registry.
+    No independent human mathematical peer review has been performed; Toru Tanaka serves as human
+    sponsor and responsible maintainer without claiming independent human peer verification. Only
+    mechanical Lean 4.35.0 kernel compilation, axiom auditing, zero-_private Challenge checking,
+    and Palomar Comparator verification (direct and renamed-module) have been completed on the
+    formal proofs. A live Palomar Registry check on 2026-12-10 found no prior formalization of
+    Moser's worm problem, DirectCovers, or SE(2)/E(2) universal worm cover bounds in the registry.
+    Priority relative to the full mathematical literature beyond the cited numerical benchmarks is
+    not claimed.
 alignment:
   namespace: MoserWormProblem
   statements:
@@ -260,13 +274,13 @@ alignment:
       lean: "MoserWormProblem.symKite_mem_directCovers"
       module: Challenge
       status: proved
-      note: "Proved via compactness/rotating-calipers normal-form reduction, 3,367 pure-kernel rfl-checked sparse Farkas leaves, and reflectX mirror symmetry."
+      note: "Proved via finite polygonal sampling with sequential compactness of the rigid-motion parameters, rotating-calipers normal-form reduction, 3,367 pure-kernel rfl-checked sparse Farkas leaves, and reflectX mirror symmetry."
     - source: "Exact planar Lebesgue area of symKite: 6586486847528767067 / 25548294529600000000"
       lean: "MoserWormProblem.volume_symKite"
       module: Challenge
       status: proved
       note: "Evaluated via Tonelli/Fubini slicing and Fundamental Theorem of Calculus (~0.257805343519)."
-    - source: "Record upper bound on the convex SE(2) worm cover constant (Tao's C13a)"
+    - source: "Upper bound on the convex SE(2) worm cover constant (Tao's C13a)"
       lean: "MoserWormProblem.convexDirectCoverConstant_le_symKite"
       module: Challenge
       status: proved
@@ -301,13 +315,13 @@ alignment:
       module: Challenge
       status: proved
       note: "Proves directCoverConstant < ENNReal.ofReal (26007 / 100000)."
-    - source: "Chirality obstruction: Keller's E(2) quadrilateral fails under SE(2)"
+    - source: "Single-worm SE(2) chirality obstruction for kellerQuad"
       lean: "MoserWormProblem.kellerQuad_not_mem_directCovers"
       module: Challenge
       status: proved
       note: "Proves kellerQuad notin DirectCovers via an explicit 3-segment rational chiral worm and exhaustive Weierstrass arc exclusion."
-    - source: "Failure of reflection transfer from E(2) to SE(2) for convex covers"
+    - source: "Single-worm failure of reflection transfer from E(2) to SE(2) on kellerQuad"
       lean: "MoserWormProblem.reflection_transfer_fails_for_kellerQuad"
       module: Challenge
       status: proved
-      note: "Witnesses a unit curve w in Worms covered by convex measurable kellerQuad under E(2) (det = -1) with no SE(2) (det = 1) covering placement."
+      note: "Witnesses an explicit unit curve w in Worms covered by convex measurable kellerQuad under E(2) (det = -1) with no SE(2) (det = 1) covering placement; universal-cover class separation additionally relies on Keller's external E(2) universality proof (arXiv:2609.21968)."
